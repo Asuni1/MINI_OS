@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f5f2;
+      --card:#ffffff;
+      --accent:#b85c7a;
+      --muted:#7a6f6b;
+      --shadow: 0 6px 24px rgba(18,18,18,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Montserrat,system-ui,Arial;
+      background: linear-gradient(180deg,var(--bg),#fff);
+      padding:32px;
+    }
+
+    .wrapper{
+      width:100%;max-width:900px;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;
+    }
+
+    /* Left: main invite */
+    .invite{
+      background:var(--card);padding:40px;border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .invite::before{
+      content:"";position:absolute;right:-120px;top:-40px;width:300px;height:300px;background:radial-gradient(circle at 30% 30%, rgba(184,92,122,0.08), transparent 40%);
+      transform:rotate(15deg);
+    }
+    .brand{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#e7a3b8);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:26px;font-family:Great Vibes,serif;box-shadow:0 6px 18px rgba(184,92,122,0.12)
+    }
+    .host{font-size:13px;color:var(--muted);}
+
+    h1{
+      margin:18px 0 6px;font-family:Great Vibes,serif;font-size:54px;color:#402033;line-height:0.9
+    }
+    .names{font-size:22px;font-weight:700;color:#3b2b2b;margin-bottom:6px}
+    .details{color:var(--muted);line-height:1.6}
+
+    .card-row{display:flex;gap:14px;margin-top:18px}
+    .chip{background:#f9f6f6;padding:12px;border-radius:10px;flex:1;box-shadow:0 2px 8px rgba(0,0,0,0.03)}
+    .chip strong{display:block;font-size:14px;color:#2f2328}
+    .chip span{font-size:13px;color:var(--muted)}
+
+    .rsvp{display:flex;gap:12px;margin-top:22px}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;border:none;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(184,92,122,0.12)}
+    .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid rgba(184,92,122,0.14)}
+
+    /* Right: card art / details */
+    .side{
+      background: linear-gradient(180deg, #fff, #fff);padding:22px;border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;align-items:stretch;
+    }
+
+    .when{background:linear-gradient(180deg,#fff,#fff);padding:16px;border-radius:12px;border:1px dashed rgba(60,40,50,0.06)}
+    .when h3{margin:0;font-size:14px;color:var(--accent);font-weight:700}
+    .when p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+    .venue{padding:12px;border-radius:12px;background:#fcf7f8;border:1px solid rgba(184,92,122,0.06)}
+    .map{height:160px;border-radius:10px;background-image:linear-gradient(135deg, rgba(184,92,122,0.06), rgba(0,0,0,0.02));display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+    footer.note{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .wrapper{grid-template-columns:1fr;}
+      h1{font-size:44px}
+    }
+
+    /* Print-friendly */
+    @media print{
+      body{background:white}
+      .wrapper{box-shadow:none}
+      .btn{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <article class="invite">
+      <div class="brand">
+        <div class="logo">❤</div>
+        <div>
+          <div class="host">Together with their families</div>
+          <div style="font-weight:600;color:#3b2b2b">You are cordially invited</div>
+        </div>
+      </div>
+
+      <h1>We Are Getting Married</h1>
+      <div class="names">Sarveshwar <span style="color:var(--muted);font-weight:400">&</span>Varshitha</div>
+      <p class="details">Please join us for the celebration of our marriage. Your presence will make our day truly special. Ceremony followed by dinner and dancing.</p>
+
+      <div class="card-row">
+        <div class="chip">
+          <strong>When</strong>
+          <span>Saturday, December 6, 2025 • 6:00 PM</span>
+        </div>
+        <div class="chip">
+          <strong>Where</strong>
+          <span>Function Hall Yellareddy</span>
+        </div>
+      </div>
+
+      <div class="rsvp">
+        <button class="btn" onclick="openRSVP()">RSVP</button>
+        <button class="btn ghost" onclick="window.print()">Print Invite</button>
+      </div>
+
+      <p style="margin-top:20px;font-size:13px;color:var(--muted)">Dress code: Formal / Indian Traditional — Please RSVP by November 20, 2025</p>
+    </article>
+
+    <aside class="side">
+      <div class="when">
+        <h3>Ceremony</h3>
+        <p>6:00 PM — Wedding ceremony followed by refreshments</p>
+      </div>
+
+      <div class="when">
+        <h3>Reception</h3>
+        <p>7:30 PM — Dinner & Celebration</p>
+      </div>
+
+      <div class="venue">
+        <strong style="display:block;margin-bottom:8px">Venue</strong>
+        <div class="map">Kamareddy Function Hall</div>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
+      </div>
+
+      <div style="text-align:center;font-size:13px;color:var(--muted)">Reception starts at 7:30 PM — Shuttle service available from 5:30 PM</div>
+
+      <footer class="note">We look forward to celebrating with you.</footer>
+    </aside>
+  </div>
+
+  <script>
+    function openRSVP(){
+      const name = prompt('Your name (for RSVP):');
+      if(!name) return alert('RSVP cancelled.');
+      const guests = prompt('How many guests (including you)?','1');
+      if(guests===null) return alert('RSVP cancelled.');
+      alert('Thank you, ' + name + '! Your RSVP for ' + guests + ' guest(s) is recorded. (This is a demo alert.)');
+    }
+  </script>
+</body>
+</html>
